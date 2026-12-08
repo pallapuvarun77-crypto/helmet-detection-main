@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helmet Detection | YOLO</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🪖 Helmet<span>Vision</span></div>
+    <div class="tag">YOLOv8 Object Detection</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">AI-POWERED SAFETY</p>
+      <h1>Helmet Detection System</h1>
+      <p class="sub">Upload a road or workplace image. The trained YOLO model will detect the classes it learned.</p>
+    </section>
+
+    <section class="upload-card">
+      <div class="upload-icon">📷</div>
+      <h2>Upload an image</h2>
+      <p class="muted">Supported: JPG, JPEG, PNG, BMP, WEBP · Maximum 10 MB</p>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form action="{% url 'detect' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label class="file-label" for="image">Choose image</label>
+        <input id="image" type="file" name="image" accept=".jpg,.jpeg,.png,.bmp,.webp" required>
+        <p id="filename" class="filename">No image selected</p>
+        <button type="submit" class="button">Detect helmets <span>→</span></button>
+      </form>
+      <p class="hint">For best results, use a clear image with visible people and helmets.</p>
+    </section>
+
+    <section class="steps">
+      <div><b>01</b><span>Upload image</span></div>
+      <div><b>02</b><span>YOLO prediction</span></div>
+      <div><b>03</b><span>View detections</span></div>
+    </section>
+  </main>
+
+  <footer>Helmet Detection Project · Django + YOLO</footer>
+  <script>
+    const input = document.getElementById("image");
+    input.addEventListener("change", () => {
+      document.getElementById("filename").textContent =
+        input.files.length ? input.files[0].name : "No image selected";
+    });
+  </script>
+</body>
+</html>

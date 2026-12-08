@@ -1,0 +1,10 @@
+IMPORTANT:
+The Jupyter notebook you supplied contains the training code, but it does not contain the trained model weights.
+
+After training in Google Colab, download:
+    /content/runs/helmet_detection/weights/best.pt
+
+Copy the downloaded file into this folder and rename it:
+    models/best.pt
+
+Do not rename the placeholder text file to best.pt. You need the real trained weights file.

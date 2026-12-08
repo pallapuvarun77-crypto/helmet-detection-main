@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection Result | HelmetVision</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🪖 Helmet<span>Vision</span></div>
+    <a class="back-link" href="{% url 'home' %}">New detection ↗</a>
+  </header>
+
+  <main class="container result-container">
+    <section class="hero">
+      <p class="eyebrow">ANALYSIS COMPLETE</p>
+      <h1>Detection Results</h1>
+      <p class="sub">The annotated image and detected object details are shown below.</p>
+    </section>
+
+    <div class="summary">
+      <div><strong>{{ count }}</strong><span>Objects detected</span></div>
+    </div>
+
+    <section class="image-grid">
+      <article class="image-card">
+        <h2>Original image</h2>
+        <img src="{{ input_url }}" alt="Uploaded original image">
+      </article>
+      <article class="image-card">
+        <h2>YOLO detection</h2>
+        <img src="{{ result_url }}" alt="Image with YOLO detection boxes">
+      </article>
+    </section>
+
+    <section class="detections">
+      <h2>Detected objects</h2>
+      {% if detections %}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Class</th><th>Confidence</th></tr></thead>
+            <tbody>
+              {% for item in detections %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>{{ item.name }}</td>
+                  <td>{{ item.confidence }}%</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">No objects were detected above the confidence threshold (0.25).</p>
+      {% endif %}
+    </section>
+
+    <a class="button secondary" href="{% url 'home' %}">← Detect another image</a>
+  </main>
+  <footer>Helmet Detection Project · Django + YOLO</footer>
+</body>
+</html>

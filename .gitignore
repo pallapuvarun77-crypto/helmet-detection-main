@@ -5,3 +5,4 @@ db.sqlite3
 media/
 .env
 .ipynb_checkpoints/
+git config --global user.name "Your GitHub Username"
